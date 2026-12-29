@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Mengatur pengodean karakter agar semua huruf & simbol tampil benar -->
+    <meta charset="UTF-8">
+    <!-- Membuat tampilan otomatis menyesuaikan lebar layar HP, tablet, & laptop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul yang muncul di tab browser -->
+    <title>INFORMATIKA FUN - BAB IV : KEAMANAN DIGITAL</title>
+
+    <!-- Mengambil font Plus Jakarta Sans dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. RESET & VARIABEL WARNA (MUDAH DISESUAIKAN)
+           Ubah kode warna di bawah jika ingin mengganti tema warna.
+           ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-page: #4A7298;        /* Warna latar belakang halaman (Biru Denim) */
+            --card-bg: #1E3A5F;        /* Warna dasar tombol & badge (Biru Navy) */
+            --card-hover-bg: #23436b;  /* Warna tombol saat disorot kursor */
+            --border-btn: #88D4AB;     /* Warna garis tepi tombol (Hijau Mint) */
+            --border-hover: #A3E4C2;   /* Warna garis tepi saat disorot (Hijau Mint Cerah) */
+
+            --text-main: #FFFFFF;      /* Warna teks judul utama */
+            --text-btn: #FFFFFF;       /* Warna teks di dalam tombol */
+            --icon-color: #88D4AB;     /* Warna ikon SVG di dalam tombol */
+
+            --font-family: 'Plus Jakarta Sans', 'Poppins', 'Nunito', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           2. DEKORASI LATAR BELAKANG (IKON MELAYANG)
+           ========================================================= */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Agar dekorasi tidak menghalangi klik tombol */
+            z-index: 0;           /* Berada di lapisan paling belakang */
+            overflow: hidden;
+        }
+
+        .decor-item {
+            position: absolute;
+            opacity: 0.18;        /* Tingkat transparansi ikon latar */
+            color: #FFFFFF;
+            animation: floatSlow 8s ease-in-out infinite alternate;
+        }
+
+        /* Posisi & jeda animasi masing-masing ikon latar */
+        .decor-1 { top: 5%; left: 4%; width: 70px; animation-delay: 0s; }
+        .decor-2 { top: 18%; right: 5%; width: 85px; animation-delay: 1.5s; }
+        .decor-3 { top: 45%; left: 2%; width: 65px; animation-delay: 3s; }
+        .decor-4 { top: 65%; right: 3%; width: 90px; animation-delay: 0.5s; }
+        .decor-5 { bottom: 8%; left: 6%; width: 80px; animation-delay: 2s; }
+        .decor-6 { bottom: 5%; right: 7%; width: 75px; animation-delay: 4s; }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-12px) rotate(4deg); }
+        }
+
+        /* =========================================================
+           3. WADAH UTAMA (MAIN CONTAINER)
+           ========================================================= */
+        .main-container {
+            background: transparent;
+            width: 92%;
+            max-width: 1100px; /* Lebar maksimal di layar besar */
+            padding: 10px 0;
+            position: relative;
+            z-index: 1;        /* Berada di atas dekorasi latar */
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+           4. HEADER & LOGO
+           ========================================================= */
+        .header-wrapper {
+            text-align: center;
+            position: relative;
+            margin-bottom: 35px;
+            padding: 5px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-logo {
+            width: 55px;
+            height: auto;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.08);
+        }
+
+        .header-decor-left,
+        .header-decor-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            opacity: 0.25;
+            color: #FFFFFF;
+            pointer-events: none;
+        }
+
+        .header-decor-left { left: 5%; }
+        .header-decor-right { right: 5%; }
+
+        .badge-kelas {
+            display: inline-block;
+            background-color: var(--card-bg);
+            color: var(--border-btn);
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            padding: 8px 24px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            border: 2px solid var(--border-btn);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-title {
+            color: var(--text-main);
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* =========================================================
+           5. DAFTAR TOMBOL (6 PERTEMUAN + GAMES + SUMATIF)
+           ========================================================= */
+        .button-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px; /* Jarak vertikal antar tombol */
+            width: 100%;
+        }
+
+        .btn-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 82px;
+            padding: 18px 26px;
+            border-radius: 24px;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-btn);
+            text-decoration: none;
+            color: var(--text-btn);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden; /* Memotong efek riak (ripple) agar tetap di dalam tombol */
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-icon-wrapper {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            background-color: rgba(136, 212, 171, 0.12);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            border: 1px solid rgba(136, 212, 171, 0.3);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-icon-wrapper svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: var(--icon-color);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-text {
+            flex-grow: 1;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.55;
+            text-align: left; /* Rata kiri agar rapi di layar kecil */
+            word-break: break-word;
+            padding-right: 5px;
+            color: var(--text-btn);
+        }
+
+        /* =========================================================
+           6. INTERAKSI HOVER, KLIK, DAN EFEK RIAK (RIPPLE)
+           ========================================================= */
+        .btn-item:hover {
+            transform: scale(1.02) translateY(-4px);
+            background-color: var(--card-hover-bg);
+            border-color: var(--border-hover);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-item:hover .btn-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .btn-item:active,
+        .btn-item.touch-active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.4s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .btn-item:focus-visible {
+            outline: 3px solid var(--border-hover);
+            outline-offset: 3px;
+        }
+
+        /* =========================================================
+           7. FOOTER HALAMAN
+           ========================================================= */
+        .page-footer {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(136, 212, 171, 0.3);
+        }
+
+        .page-footer p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.8px;
+        }
+
+        /* =========================================================
+           8. PENGATURAN RESPONSIF (TABLET & HP)
+           ========================================================= */
+        @media (max-width: 1199px) {
+            .main-container { width: 90%; }
+            .badge-kelas { font-size: 1.05rem; padding: 7px 20px; }
+            .main-title { font-size: 1.95rem; }
+            .btn-item { min-height: 78px; padding: 17px 22px; border-radius: 20px; }
+            .btn-text { font-size: 16px; }
+            .btn-icon-wrapper { width: 42px; height: 42px; margin-right: 16px; }
+            .btn-icon-wrapper svg { width: 24px; height: 24px; }
+            .header-decor-left, .header-decor-right { display: none; }
+        }
+
+        @media (max-width: 767px) {
+            body { padding: 20px 10px; }
+            .main-container { width: 92%; }
+            .header-logo { width: 48px; }
+            .badge-kelas { font-size: 0.95rem; padding: 6px 18px; }
+            .main-title { font-size: 1.55rem; }
+            .btn-item { min-height: 76px; padding: 16px 18px; border-radius: 18px; }
+            .btn-text { font-size: 14px; line-height: 1.5; }
+            .btn-icon-wrapper { width: 38px; height: 38px; margin-right: 14px; }
+            .btn-icon-wrapper svg { width: 22px; height: 22px; }
+            .page-footer p { font-size: 0.78rem; }
+        }
+
+        @media (max-width: 480px) {
+            .main-container { width: 94%; }
+            .header-logo { width: 44px; }
+            .badge-kelas { font-size: 0.88rem; padding: 5px 14px; letter-spacing: 1px; }
+            .main-title { font-size: 1.35rem; }
+            .btn-item { min-height: 72px; padding: 14px 15px; border-radius: 16px; }
+            .btn-text { font-size: 13px; line-height: 1.48; }
+            .btn-icon-wrapper { width: 34px; height: 34px; margin-right: 12px; border-radius: 10px; }
+            .btn-icon-wrapper svg { width: 20px; height: 20px; }
+            .page-footer p { font-size: 0.72rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .main-container, .btn-item, .decor-item, .btn-icon-wrapper {
+                animation: none !important;
+                transition: none !important;
+            }
+            .btn-item:hover { transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DEKORASI LATAR BELAKANG BERTEMA KEAMANAN DIGITAL -->
+    <div class="bg-decoration" aria-hidden="true">
+        <svg class="decor-item decor-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg class="decor-item decor-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <svg class="decor-item decor-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19 12a7 7 0 0 0-14 0"/><path d="M21 12a9 9 0 0 0-18 0"/><path d="M12 15a3 3 0 0 1 3 3v3"/><path d="M12 15a3 3 0 0 0-3 3v3"/></svg>
+        <svg class="decor-item decor-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
+        <svg class="decor-item decor-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <svg class="decor-item decor-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 3 16.3"/><path d="M12 13v5"/><path d="M9 16l3-3 3 3"/></svg>
+    </div>
+
+    <!-- WADAH UTAMA -->
+    <main class="main-container">
+
+        <!-- BAGIAN HEADER (LOGO, BADGE, JUDUL) -->
+        <header class="header-wrapper">
+            <img src="https://cdn.phototourl.com/member/2026-10-20-301bf8f0-f5cd-4de0-a3fd-b9b3a2d0e3e0.png" alt="Logo Informatika Fun" class="header-logo">
+
+            <svg class="header-decor-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <svg class="header-decor-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+
+            <span class="badge-kelas">KELAS IX – INFORMATIKA</span>
+            <h1 class="main-title">BAB IV : KEAMANAN DIGITAL</h1>
+        </header>
+
+        <!-- BAGIAN DAFTAR 8 TOMBOL -->
+        <section class="button-list">
+
+            <!-- TOMBOL 1 -->
+            <a href="LINK_PERTEMUAN_1" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Perisai dan Malware">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <circle cx="12" cy="11" r="2.2"/>
+                        <path d="M12 7v1.8"/>
+                        <path d="M12 13.2V15"/>
+                        <path d="M9.8 11H7.5"/>
+                        <path d="M16.5 11h-2.3"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 1: Malware
+                </div>
+            </a>
+
+            <!-- TOMBOL 2 -->
+            <a href="LINK_PERTEMUAN_2" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Pengamanan Perangkat">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="12" rx="2"/>
+                        <line x1="2" y1="20" x2="22" y2="20"/>
+                        <path d="M12 7l3 1.2v2.3c0 1.6-1.2 2.6-3 3.2-1.8-.6-3-1.6-3-3.2V8.2L12 7z"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 2: Pengamanan perangkat digital; simulasi serangan phishing
+                </div>
+            </a>
+
+            <!-- TOMBOL 3 -->
+            <a href="LINK_PERTEMUAN_3" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Identitas Digital">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <circle cx="8.5" cy="10.5" r="2"/>
+                        <path d="M5.5 16a3 3 0 0 1 6 0"/>
+                        <line x1="14" y1="10" x2="18.5" y2="10"/>
+                        <line x1="14" y1="13.5" x2="18.5" y2="13.5"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 3: Perlindungan data pribadi dan identitas digital
+                </div>
+            </a>
+
+            <!-- TOMBOL 4 -->
+            <a href="LINK_PERTEMUAN_4" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Pengaturan Privasi">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="4" y1="21" x2="4" y2="14"/>
+                        <line x1="4" y1="10" x2="4" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12" y2="3"/>
+                        <line x1="20" y1="21" x2="20" y2="16"/>
+                        <line x1="20" y1="12" x2="20" y2="3"/>
+                        <line x1="2" y1="14" x2="6" y2="14"/>
+                        <line x1="10" y1="8" x2="14" y2="8"/>
+                        <line x1="18" y1="16" x2="22" y2="16"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 4: Pengaturan privasi pada perangkat dan akun.
+                </div>
+            </a>
+
+            <!-- TOMBOL 5 -->
+            <a href="LINK_PERTEMUAN_5" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Gembok Kata Sandi">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="11" width="16" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                        <circle cx="12" cy="16" r="1.2"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 5: Kata sandi dan autentikasi
+                </div>
+            </a>
+
+            <!-- TOMBOL 6 -->
+            <a href="LINK_PERTEMUAN_6" class="btn-item">
+                <div class="btn-icon-wrapper" title="Ikon Visibilitas Publik dan Privat">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                        <circle cx="12" cy="12" r="2.8"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Pertemuan 6: Informasi publik dan privat
+                </div>
+            </a>
+
+            <!-- TOMBOL 7 (BARU): GAMES BAB 4 -->
+            <!-- Ganti LINK_GAMES_BAB4 dengan alamat halaman game BAB 4 -->
+            <a href="LINK_GAMES_BAB4" class="btn-item btn-games">
+                <div class="btn-icon-wrapper" title="Ikon Stik Game untuk Games BAB 4">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="6" width="20" height="12" rx="6"/>
+                        <path d="M6 12h4"/>
+                        <path d="M8 10v4"/>
+                        <circle cx="15" cy="11" r="1" fill="var(--icon-color)"/>
+                        <circle cx="18" cy="13" r="1" fill="var(--icon-color)"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Games BAB 4
+                </div>
+            </a>
+
+            <!-- TOMBOL 8 (BARU): SUMATIF BAB 4 -->
+            <!-- Ganti LINK_SUMATIF_BAB4 dengan alamat halaman ulangan/sumatif BAB 4 -->
+            <a href="LINK_SUMATIF_BAB4" class="btn-item btn-sumatif">
+                <div class="btn-icon-wrapper" title="Ikon Papan Centang untuk Sumatif BAB 4">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                        <rect x="8" y="2" width="8" height="4" rx="1"/>
+                        <path d="M9 14l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    Sumatif BAB 4
+                </div>
+            </a>
+
+        </section>
+
+        <!-- FOOTER HALAMAN -->
+        <footer class="page-footer">
+            <p>INFORMATIKA FUN @By : Riski Amalia, S.Pd</p>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT: EFEK SENTUHAN (HP) & EFEK RIAK (KLIK) -->
+    <!-- Otomatis berlaku untuk semua 8 tombol karena semuanya memiliki class "btn-item" -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.btn-item');
+
+            buttons.forEach(button => {
+                // Efek mengecil saat disentuh di layar HP/tablet
+                button.addEventListener('touchstart', () => {
+                    button.classList.add('touch-active');
+                }, { passive: true });
+
+                // Mengembalikan ukuran tombol setelah jari diangkat
+                button.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        button.classList.remove('touch-active');
+                    }, 150);
+                }, { passive: true });
+
+                // Efek lingkaran riak (ripple) saat tombol diklik
+                button.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const circle = document.createElement('span');
+                    const diameter = Math.max(rect.width, rect.height);
+                    const radius = diameter / 2;
+
+                    circle.style.width = circle.style.height = `${diameter}px`;
+                    circle.style.left = `${e.clientX - rect.left - radius}px`;
+                    circle.style.top = `${e.clientY - rect.top - radius}px`;
+                    circle.classList.add('ripple');
+
+                    const existingRipple = this.querySelector('.ripple');
+                    if (existingRipple) {
+                        existingRipple.remove();
+                    }
+
+                    this.appendChild(circle);
+
+                    circle.addEventListener('animationend', () => {
+                        circle.remove();
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
