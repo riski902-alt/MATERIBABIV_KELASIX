@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFORMATIKA FUN - Kelas VIII Bab IV: JARINGAN KOMPUTER</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           1. PALET WARNA FINAL (DISAMAKAN DENGAN INDEX 2)
+           ========================================================= */
+        :root {
+            /* Backgrounds (Sesuai Index 2) */
+            --bg-main: #4A7298;        /* Solid Denim Blue */
+            --card-bg: #1E3A5F;        /* Solid Navy Blue */
+            --card-hover-bg: #23436b;  /* Hover Navy Blue */
+            --white: #FFFFFF;
+
+            /* Teks */
+            --title-main: #FFFFFF;
+            --title-sub: #E5E7EB;
+            --text-btn: #FFFFFF;
+            --text-add: #E5E7EB;
+
+            /* Border & Highlights */
+            --border-default: 3px solid #88D4AB;  /* Highlight Hijau Mint */
+            --border-hover: 3px solid #A3E4C2;    /* Highlight Hijau Mint Cerah */
+            --outline-focus: #A3E4C2;
+            --icon-color: #88D4AB;                /* Warna Ikon Hijau Mint */
+            
+            /* Shadows HD Solid */
+            --shadow-default: 0 6px 15px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-add);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 24px;
+        }
+
+        /* ELEMEN DEKORATIF BACKGROUND (SUBTLE FLOATING) */
+        .bg-deco-icon {
+            position: absolute;
+            color: #FFFFFF;
+            opacity: 0.15;
+            z-index: 0;
+            animation: floatSlow 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(4deg); }
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            justify-content: space-between;
+        }
+
+        /* HEADER STYLES */
+        header {
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Logo Atas Tengah (Ukuran Proporsional & Profesional) */
+        .header-logo {
+            width: 75px;
+            height: auto;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+            transition: transform 0.3s ease;
+        }
+        .header-logo:hover {
+            transform: scale(1.08);
+        }
+
+        .class-label {
+            color: var(--title-sub);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .main-title {
+            color: var(--title-main);
+            font-weight: 800;
+            margin-top: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* SPACING STRUKTUR */
+        .header-to-content-gap {
+            margin-bottom: 24px;
+        }
+
+        /* LIST TOMBOL VERTIKAL */
+        .button-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* STYLING KARTU TOMBOL INTERAKTIF (BENTO CARD STYLE) */
+        .learning-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            color: var(--text-btn);
+            background-color: var(--card-bg);
+            border: var(--border-default);
+            border-radius: 24px;
+            box-shadow: var(--shadow-default);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* HOVER DESKTOP */
+        .learning-btn:hover {
+            transform: scale(1.02) translateY(-4px);
+            background-color: var(--card-hover-bg);
+            border: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* TOUCH / CLICK ANIMATION */
+        .learning-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ANATOMI TOMBOL: AREA IKON */
+        .icon-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--icon-color) !important;
+            transition: transform 0.3s ease;
+        }
+        .learning-btn:hover .icon-area {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* ANATOMI TOMBOL: TEKS (Wajib Rata Kiri-Kanan / Justify) */
+        .btn-text {
+            flex-grow: 1;
+            color: var(--text-btn);
+            font-weight: 600;
+            text-align: justify;
+            text-justify: inter-word;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        /* PANAH DEKORATIF KANAN */
+        .arrow-area {
+            font-size: 1.1rem;
+            color: var(--icon-color);
+            opacity: 0.8;
+            margin-left: 12px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .learning-btn:hover .arrow-area {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+
+        /* RIPPLE EFFECT */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.4s linear;
+            background-color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* FOOTER STYLING */
+        .page-footer {
+            width: 100%;
+            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 10px;
+            border-top: 1px solid rgba(136, 212, 171, 0.3);
+            margin-top: 32px;
+        }
+
+        .page-footer p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.8px;
+        }
+
+        /* =========================================================
+           2. UKURAN RESPONSIF PRESI Sesuai SPESIFIKASI
+           ========================================================= */
+
+        /* A. DESKTOP — ≥ 1200px */
+        @media (min-width: 1200px) {
+            .container {
+                width: 92%;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+            header {
+                padding-top: 40px;
+                padding-bottom: 24px;
+            }
+            .class-label { font-size: 18px; }
+            .main-title { font-size: 38px; line-height: 1.15; }
+
+            .button-list { margin-top: 24px; }
+            .learning-btn {
+                min-height: 82px;
+                padding: 18px 26px;
+                border-radius: 24px;
+                margin-bottom: 16px;
+            }
+            .btn-text {
+                font-size: 17px;
+                line-height: 1.5;
+                margin-left: 20px;
+            }
+            .icon-area {
+                width: 52px;
+                height: 52px;
+                font-size: 32px;
+            }
+        }
+
+        /* B. TABLET — 768px sampai 1199px */
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .container {
+                width: 90%;
+                max-width: 900px;
+            }
+            header {
+                padding-top: 32px;
+                padding-bottom: 20px;
+            }
+            .class-label { font-size: 16px; }
+            .main-title { font-size: 32px; line-height: 1.15; }
+
+            .button-list { margin-top: 20px; }
+            .learning-btn {
+                min-height: 78px;
+                padding: 17px 22px;
+                border-radius: 20px;
+                margin-bottom: 14px;
+            }
+            .btn-text {
+                font-size: 16px;
+                line-height: 1.5;
+                margin-left: 16px;
+            }
+            .icon-area {
+                width: 48px;
+                height: 48px;
+                font-size: 28px;
+            }
+        }
+
+        /* C. SMARTPHONE — ≤ 767px */
+        @media (max-width: 767px) {
+            .container {
+                width: 92%;
+                max-width: none;
+            }
+            header {
+                padding-top: 24px;
+                padding-bottom: 16px;
+            }
+            .header-logo { width: 65px; }
+            .class-label { font-size: 14px; }
+            .main-title { font-size: 25px; line-height: 1.2; }
+
+            .button-list { margin-top: 18px; }
+            .learning-btn {
+                min-height: 76px;
+                padding: 16px 18px;
+                border-radius: 18px;
+                margin-bottom: 12px;
+            }
+            .btn-text {
+                font-size: 14px;
+                line-height: 1.55;
+                margin-left: 12px;
+            }
+            .icon-area {
+                width: 42px;
+                height: 42px;
+                font-size: 26px;
+            }
+            .page-footer p { font-size: 0.78rem; }
+        }
+
+        /* D. SMARTPHONE KECIL — ≤ 480px */
+        @media (max-width: 480px) {
+            .container {
+                width: 94%;
+            }
+            .header-logo { width: 55px; }
+            .class-label { font-size: 13px; }
+            .main-title { font-size: 22px; }
+
+            .learning-btn {
+                min-height: 72px;
+                padding: 14px 15px;
+                border-radius: 16px;
+            }
+            .btn-text {
+                font-size: 13px;
+                line-height: 1.55;
+                margin-left: 10px;
+            }
+            .icon-area {
+                width: 38px;
+                height: 38px;
+                font-size: 24px;
+            }
+            .page-footer p { font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DEKORASI BACKGROUND (JARINGAN & INTERNET) -->
+    <i class="fa-solid fa-network-wired bg-deco-icon" style="top: 8%; left: 5%; font-size: 90px; animation-delay: 0s;"></i>
+    <i class="fa-solid fa-wifi bg-deco-icon" style="top: 25%; right: 6%; font-size: 75px; animation-delay: 2s;"></i>
+    <i class="fa-solid fa-globe bg-deco-icon" style="bottom: 30%; left: 6%; font-size: 80px; animation-delay: 4s;"></i>
+    <i class="fa-solid fa-shield-halved bg-deco-icon" style="bottom: 10%; right: 8%; font-size: 70px; animation-delay: 1s;"></i>
+
+    <!-- KONTAINER UTAMA -->
+    <div class="container">
+        
+        <div>
+            <!-- HEADER -->
+            <header>
+                <!-- Logo Paling Atas Tengah -->
+                <img src="https://cdn.phototourl.com/member/2026-10-20-301bf8f0-f5cd-4de0-a3fd-b9b3a2d0e3e0.png" alt="Logo Informatika Fun" class="header-logo">
+                <div class="class-label">KELAS VIII - BAB III</div>
+                <h1 class="main-title">JARINGAN KOMPUTER DAN INTERNET</h1>
+            </header>
+
+            <div class="header-to-content-gap"></div>
+
+            <!-- LIST TOMBOL UTAMA -->
+            <main class="button-list">
+
+                <!-- Pertemuan 1 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan1" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 1: Konsep dasar jaringan komputer
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 2 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan2" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 2: Jaringan lokal
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 3 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan3" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 3: Internet dan hubungannya dengan jaringan lokal
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 4 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan4" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 4: Koneksi perangkat digital dengan kabel
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 5 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan5" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-tower-cell"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 5: Komunikasi Data pada Telepon Seluler dan Teknologi Jaringan 4G/5G
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 6 -->
+                <a href="https://riski902-alt.github.io/WEBSITE-INFORMATIKA-FUN-/index.html?id=kelas8-sem2-bab3-pertemuan6" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 6: Koneksi perangkat digital secara nirkabel
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Pertemuan 7 -->
+                <a href="#LINK_GAMES" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="btn-text">
+                        Pertemuan 7: Pengujian konektivitas dan pencatatan hasil
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <!-- Games -->
+                <a href="https://riski902.github.io/informatika-fun/ulangan.html?kelas=VIII&id=ULANGAN-SEM2-BAB4-KELASVIII" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="btn-text">
+                        Games BAB 4
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                 <!-- Sumatif BAB 4 -->
+                <a href="https://riski902.github.io/informatika-fun/ulangan.html?kelas=VIII&id=ULANGAN-SEM2-BAB4-KELASVIII" class="learning-btn">
+                    <div class="icon-area">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="btn-text">
+                        Sumatif BAB 4
+                    </div>
+                    <div class="arrow-area"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+            </main>
+        </div>
+
+        <!-- FOOTER HALAMAN -->
+        <footer class="page-footer">
+            <p>INFORMATIKA FUN @ By: Riski Amalia, S.Pd</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT RIPPLE EFFECT UNTUK INTERAKSI KLIK -->
+    <script>
+        document.querySelectorAll('.learning-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const circle = document.createElement('span');
+                circle.classList.add('ripple');
+
+                const diameter = Math.max(rect.width, rect.height);
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${x - diameter / 2}px`;
+                circle.style.top = `${y - diameter / 2}px`;
+
+                btn.appendChild(circle);
+
+                setTimeout(() => {
+                    circle.remove();
+                }, 400);
+            });
+        });
+    </script>
+</body>
+</html>
